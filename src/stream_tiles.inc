@@ -54,7 +54,6 @@ update_stream_tile:
         ld hl, stream_tile_data.tileset_location
         call ld_de_ihl
       pop hl
-      VBLANK_WAIT_INT
       ld b, tile_size
       call memcopy_fast
     POP_HL_BC_DE

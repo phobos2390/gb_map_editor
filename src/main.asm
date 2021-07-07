@@ -41,9 +41,6 @@ main:
   
   call timer_cb_init
 
-  ld de, timing_table_cb
-  call int_set_timer_de
-
   call init_vblank_callback
 
   call user_init
@@ -65,7 +62,7 @@ user_init:
   call init_map_tile_placement_mode
   call set_map_tile_placement_mode
 
-  ld a, $36
+  ld a, $3D
   ld bc, furnace_stream.full_sequence_start
   ld de, furnace_stream.full_sequence_end
   call init_stream_tile_a_bc_de
@@ -76,7 +73,7 @@ user_init:
 
 SECTION "INIT vblank callback", ROM0
 init_vblank_callback:
-  ld hl, vblank_callback
+  ld hl, timing_table_cb
   LD_I_ADDR_R16 vblank_f, hl
   ret
 
@@ -91,6 +88,11 @@ vblank_callback:
 SECTION "INIT timers", ROM0
 timer_cb_init:
   call set_cursor_upper_left
+
+  ld hl, vblank_callback
+  ld bc, 0
+  ld de, $1
+  call add_timing_table_entry_callback
 
   ld hl, update_stream_tile
   ld bc, 0

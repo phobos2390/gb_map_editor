@@ -26,7 +26,7 @@ map_tile_placement_values_end:
 
 SECTION "Map tile placement a callback", ROM0
 map_tile_placement_a_cb:
-  VBLANK_WAIT_INT
+  ;VBLANK_WAIT_INT
   PUSH_HL_BC_DE
     ld bc, map_tile_placement_background_ptr
     call ld_hl_ibc

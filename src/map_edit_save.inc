@@ -36,7 +36,6 @@ init_map:
         ld hl, background_start
         ld bc, background_size
         push bc
-          VBLANK_WAIT_INT
           call memset
         pop bc
         call memset_sram
